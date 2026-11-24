@@ -1,32 +1,32 @@
 {
   "audit": {
-    "run_id": "20261123T183942Z-ac9e548f",
+    "run_id": "20261124T182958Z-9a2cb712",
     "cache_policy": "Unique per-request query nonce, no-cache/no-store headers, no local response reuse; response cache headers and SHA-256 recorded. Origin-generated caches cannot be forcibly purged by this public crawler.",
     "source_crawl_files": [
-      "sitemap-crawl-20261123T183941Z-7437443a.jsonl",
-      "linked-category-crawl-20261123T183941Z-7437443a.jsonl"
+      "sitemap-crawl-20261124T182958Z-58dbe71b.jsonl",
+      "linked-category-crawl-20261124T182958Z-58dbe71b.jsonl"
     ],
     "site": "https://www.linenuniverse.net/",
-    "started_at": "2026-11-23T18:39:44.674008+00:00",
-    "completed_at": "2026-11-23T18:45:09.100323+00:00",
-    "duration_seconds": 323,
+    "started_at": "2026-11-24T18:30:01.184760+00:00",
+    "completed_at": "2026-11-24T18:34:52.054307+00:00",
+    "duration_seconds": 289,
     "scope": "Sitemap crawl plus linked category URLs without query strings or pagination.",
-    "sitemap_entries": 406,
-    "unique_sitemap_urls": 406,
-    "sitemap_urls_checked": 406,
-    "sitemap_successful_urls": 406,
+    "sitemap_entries": 408,
+    "unique_sitemap_urls": 408,
+    "sitemap_urls_checked": 408,
+    "sitemap_successful_urls": 408,
     "duplicate_sitemap_urls": 0,
-    "linked_category_urls_checked": 15,
+    "linked_category_urls_checked": 14,
     "status_counts": {
-      "200": 406
+      "200": 408
     },
-    "html_pages": 403,
-    "html_responses": 405,
+    "html_pages": 407,
+    "html_responses": 407,
     "robots_text": "\n\nUser-agent: *\nSitemap: https://www.linenuniverse.net/sitemap.xml\n\n\n##############\n#   custom   #\n##############\n\n\n",
     "robots_allows_crawling": true,
     "unverified_urls": [],
     "limitations": [
-      "Coverage is 406 sitemap URLs plus 15 current linked non-sitemap category paths; this is not a full link-graph crawl.",
+      "Coverage is 408 sitemap URLs plus 14 current linked non-sitemap category paths; this is not a full link-graph crawl.",
       "Missing alt attributes and explicitly empty alt text are now counted separately; old combined alt counts are not directly comparable.",
       "Cache bypass prevents response reuse in this crawler; application-side generated caches cannot be purged through public HTTP requests.",
       "Query-string and paginated category URLs were excluded from the linked-category pass.",
@@ -35,24 +35,24 @@
     ]
   },
   "metrics": {
-    "sitemap_urls": 406,
-    "html_pages": 403,
+    "sitemap_urls": 408,
+    "html_pages": 407,
     "sitemap_http_errors": 0,
     "cross_host_canonicals": 0,
-    "missing_meta_descriptions": 0,
+    "missing_meta_descriptions": 4,
     "duplicate_title_groups": 0,
     "duplicate_title_urls": 0,
     "duplicate_description_groups": 0,
     "duplicate_description_urls": 0,
-    "broken_category_destinations": 14,
+    "broken_category_destinations": 5,
     "category_redirects": 1,
-    "sitemap_redirects": 2,
+    "sitemap_redirects": 0,
     "missing_h1_pages": 1,
-    "images_checked": 2222,
+    "images_checked": 2249,
     "images_missing_alt": 0,
     "images_empty_alt_review": 0,
     "images_explicitly_decorative": 9,
-    "sitemap_entries_missing_lastmod": 401
+    "sitemap_entries_missing_lastmod": 403
   },
   "issues": [
     {
@@ -61,281 +61,119 @@
       "category": "Broken links",
       "severity": "High",
       "confidence": 10,
-      "evidence": "14 currently linked category destinations returned HTTP errors. They occur across 405 distinct source URLs among 405 successful sitemap HTML responses. Per-destination source counts are listed below.",
-      "affected_url_count": 14,
+      "evidence": "5 currently linked category destinations returned HTTP errors. They occur across 407 distinct source URLs among 407 successful sitemap HTML responses. Per-destination source counts are listed below.",
+      "affected_url_count": 5,
       "affected_urls": [
         "https://www.linenuniverse.net/shop/category/dining-cookware-89",
         "https://www.linenuniverse.net/shop/category/dining-dinnerware-88",
-        "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
-        "https://www.linenuniverse.net/shop/category/home-decor-mirrors-76",
-        "https://www.linenuniverse.net/shop/category/home-decor-wall-decor-81",
-        "https://www.linenuniverse.net/shop/category/kitchen-kitchen-curtains-82",
         "https://www.linenuniverse.net/shop/category/kitchen-kitchenware-84",
-        "https://www.linenuniverse.net/shop/category/mats-111",
         "https://www.linenuniverse.net/shop/category/rugs-bamboo-collection-91",
-        "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92",
-        "https://www.linenuniverse.net/shop/category/rugs-empire-collection-rugs-93",
-        "https://www.linenuniverse.net/shop/category/rugs-kitchen-rugs-mats-97",
-        "https://www.linenuniverse.net/shop/category/rugs-mohawk-rugs-98",
-        "https://www.linenuniverse.net/shop/category/rugs-shaggy-collection-rugs-99"
+        "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92"
       ],
       "recommended_fix": "Update or remove the stale category destinations in the shared Odoo navigation/category menu; redirect only where a clear replacement exists. Retest every source template after the change.",
-      "source_page_count": 405,
+      "source_page_count": 407,
       "source_page_samples": [
         "https://www.linenuniverse.net/",
         "https://www.linenuniverse.net/about-us",
         "https://www.linenuniverse.net/appointment",
-        "https://www.linenuniverse.net/blog",
-        "https://www.linenuniverse.net/blog/our-blog-1",
-        "https://www.linenuniverse.net/calendar",
+        "https://www.linenuniverse.net/blog/",
         "https://www.linenuniverse.net/contactus",
         "https://www.linenuniverse.net/privacy-policy",
         "https://www.linenuniverse.net/shop",
-        "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+        "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+        "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+        "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
       ],
       "destinations": [
         {
           "url": "https://www.linenuniverse.net/shop/category/dining-cookware-89",
           "status": 404,
-          "source_page_count": 405,
+          "source_page_count": 407,
           "source_page_samples": [
             "https://www.linenuniverse.net/",
             "https://www.linenuniverse.net/about-us",
             "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
+            "https://www.linenuniverse.net/blog/",
             "https://www.linenuniverse.net/contactus",
             "https://www.linenuniverse.net/privacy-policy",
             "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+            "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+            "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
           ]
         },
         {
           "url": "https://www.linenuniverse.net/shop/category/dining-dinnerware-88",
           "status": 404,
-          "source_page_count": 405,
+          "source_page_count": 407,
           "source_page_samples": [
             "https://www.linenuniverse.net/",
             "https://www.linenuniverse.net/about-us",
             "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
+            "https://www.linenuniverse.net/blog/",
             "https://www.linenuniverse.net/contactus",
             "https://www.linenuniverse.net/privacy-policy",
             "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/home-decor-mirrors-76",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/home-decor-wall-decor-81",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/kitchen-kitchen-curtains-82",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+            "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+            "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
           ]
         },
         {
           "url": "https://www.linenuniverse.net/shop/category/kitchen-kitchenware-84",
           "status": 404,
-          "source_page_count": 405,
+          "source_page_count": 407,
           "source_page_samples": [
             "https://www.linenuniverse.net/",
             "https://www.linenuniverse.net/about-us",
             "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
+            "https://www.linenuniverse.net/blog/",
             "https://www.linenuniverse.net/contactus",
             "https://www.linenuniverse.net/privacy-policy",
             "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/mats-111",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+            "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+            "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
           ]
         },
         {
           "url": "https://www.linenuniverse.net/shop/category/rugs-bamboo-collection-91",
           "status": 404,
-          "source_page_count": 405,
+          "source_page_count": 407,
           "source_page_samples": [
             "https://www.linenuniverse.net/",
             "https://www.linenuniverse.net/about-us",
             "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
+            "https://www.linenuniverse.net/blog/",
             "https://www.linenuniverse.net/contactus",
             "https://www.linenuniverse.net/privacy-policy",
             "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+            "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+            "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
           ]
         },
         {
           "url": "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92",
           "status": 404,
-          "source_page_count": 405,
+          "source_page_count": 407,
           "source_page_samples": [
             "https://www.linenuniverse.net/",
             "https://www.linenuniverse.net/about-us",
             "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
+            "https://www.linenuniverse.net/blog/",
             "https://www.linenuniverse.net/contactus",
             "https://www.linenuniverse.net/privacy-policy",
             "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/rugs-empire-collection-rugs-93",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/rugs-kitchen-rugs-mats-97",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/rugs-mohawk-rugs-98",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/shop/category/rugs-shaggy-collection-rugs-99",
-          "status": 404,
-          "source_page_count": 405,
-          "source_page_samples": [
-            "https://www.linenuniverse.net/",
-            "https://www.linenuniverse.net/about-us",
-            "https://www.linenuniverse.net/appointment",
-            "https://www.linenuniverse.net/blog",
-            "https://www.linenuniverse.net/blog/our-blog-1",
-            "https://www.linenuniverse.net/calendar",
-            "https://www.linenuniverse.net/contactus",
-            "https://www.linenuniverse.net/privacy-policy",
-            "https://www.linenuniverse.net/shop",
-            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123"
+            "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
+            "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
+            "https://www.linenuniverse.net/shop/18-piece-embroidery-bath-set-butterfly-18998"
           ]
         }
       ],
       "implementation_type": "Shared Odoo navigation/category configuration",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-23T18:45:09.100323+00:00"
+      "last_verified_at": "2026-11-24T18:34:52.054307+00:00"
     },
     {
       "id": "linked-category-redirects",
@@ -343,7 +181,7 @@
       "category": "Redirects",
       "severity": "Medium",
       "confidence": 9,
-      "evidence": "1 of 15 linked category paths redirected before reaching a successful page.",
+      "evidence": "1 of 14 linked category paths redirected before reaching a successful page.",
       "affected_url_count": 1,
       "affected_urls": [
         "https://www.linenuniverse.net/shop/category/sheet-sets-65"
@@ -361,40 +199,26 @@
       ],
       "implementation_type": "Shared Odoo navigation/category configuration",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-23T18:45:09.100323+00:00"
+      "last_verified_at": "2026-11-24T18:34:52.054307+00:00"
     },
     {
-      "id": "sitemap-redirect-urls",
-      "title": "Sitemap contains URLs that redirect",
-      "category": "Sitemap & crawlability",
-      "severity": "Low",
+      "id": "missing-meta-descriptions",
+      "title": "HTML pages are missing meta descriptions",
+      "category": "On-page SEO",
+      "severity": "Medium",
       "confidence": 10,
-      "evidence": "2 sitemap entries redirect to other URLs.",
-      "affected_url_count": 2,
+      "evidence": "4 of 407 sitemap HTML pages have no meta description.",
+      "affected_url_count": 4,
       "affected_urls": [
-        "https://www.linenuniverse.net/blog",
-        "https://www.linenuniverse.net/calendar"
+        "https://www.linenuniverse.net/shop/alv-fxp-03in-ho-aloe-vera-faux-plant-20152",
+        "https://www.linenuniverse.net/shop/artificial-plants-20135",
+        "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
+        "https://www.linenuniverse.net/shop/ech-fxp-03in-ho-echeveria-faux-plant-assortted-succulent-collection-20164"
       ],
-      "recommended_fix": "Replace redirected sitemap entries with their final canonical destinations.",
-      "redirects": [
-        {
-          "url": "https://www.linenuniverse.net/calendar",
-          "final_url": "https://www.linenuniverse.net/appointment",
-          "redirect_chain": [
-            "https://www.linenuniverse.net/appointment"
-          ]
-        },
-        {
-          "url": "https://www.linenuniverse.net/blog",
-          "final_url": "https://www.linenuniverse.net/blog/our-blog-1",
-          "redirect_chain": [
-            "https://www.linenuniverse.net/blog/our-blog-1"
-          ]
-        }
-      ],
-      "implementation_type": "Odoo sitemap/content configuration",
+      "recommended_fix": "Add unique, useful descriptions to important product/category pages. Use Odoo product/category SEO fields and template defaults where appropriate.",
+      "implementation_type": "Odoo SEO fields and product/category content",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-23T18:45:09.100323+00:00"
+      "last_verified_at": "2026-11-24T18:34:52.054307+00:00"
     },
     {
       "id": "missing-h1",
@@ -410,7 +234,7 @@
       "recommended_fix": "Review each affected page template and add a descriptive visible heading where it improves page clarity.",
       "implementation_type": "Odoo page/template content",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-23T18:45:09.100323+00:00"
+      "last_verified_at": "2026-11-24T18:34:52.054307+00:00"
     }
   ],
   "unscored_assessments": [
@@ -421,20 +245,20 @@
     "Google Search Console/indexation"
   ],
   "comparison": {
-    "previous_completed_at": "2026-11-23T14:35:18.417660+00:00",
+    "previous_completed_at": "2026-11-23T18:45:09.100323+00:00",
     "metrics": [
       {
         "metric": "sitemap_urls",
         "previous": 406,
-        "current": 406,
-        "change": 0,
+        "current": 408,
+        "change": 2,
         "comparable": true
       },
       {
         "metric": "html_pages",
         "previous": 403,
-        "current": 403,
-        "change": 0,
+        "current": 407,
+        "change": 4,
         "comparable": true
       },
       {
@@ -454,22 +278,22 @@
       {
         "metric": "missing_meta_descriptions",
         "previous": 0,
+        "current": 4,
+        "change": 4,
+        "comparable": true
+      },
+      {
+        "metric": "duplicate_title_groups",
+        "previous": 0,
         "current": 0,
         "change": 0,
         "comparable": true
       },
       {
-        "metric": "duplicate_title_groups",
-        "previous": 1,
-        "current": 0,
-        "change": -1,
-        "comparable": true
-      },
-      {
         "metric": "duplicate_title_urls",
-        "previous": 2,
+        "previous": 0,
         "current": 0,
-        "change": -2,
+        "change": 0,
         "comparable": true
       },
       {
@@ -489,22 +313,22 @@
       {
         "metric": "broken_category_destinations",
         "previous": 14,
-        "current": 14,
-        "change": 0,
+        "current": 5,
+        "change": -9,
         "comparable": true
       },
       {
         "metric": "category_redirects",
-        "previous": 8,
+        "previous": 1,
         "current": 1,
-        "change": -7,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "sitemap_redirects",
         "previous": 2,
-        "current": 2,
-        "change": 0,
+        "current": 0,
+        "change": -2,
         "comparable": true
       },
       {
@@ -517,8 +341,8 @@
       {
         "metric": "images_checked",
         "previous": 2222,
-        "current": 2222,
-        "change": 0,
+        "current": 2249,
+        "change": 27,
         "comparable": true
       },
       {
@@ -545,8 +369,8 @@
       {
         "metric": "sitemap_entries_missing_lastmod",
         "previous": 401,
-        "current": 401,
-        "change": 0,
+        "current": 403,
+        "change": 2,
         "comparable": true
       }
     ],
@@ -556,30 +380,21 @@
         "persisting": [
           "https://www.linenuniverse.net/shop/category/dining-cookware-89",
           "https://www.linenuniverse.net/shop/category/dining-dinnerware-88",
+          "https://www.linenuniverse.net/shop/category/kitchen-kitchenware-84",
+          "https://www.linenuniverse.net/shop/category/rugs-bamboo-collection-91",
+          "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92"
+        ],
+        "newly_detected": [],
+        "no_longer_detected": [
           "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
           "https://www.linenuniverse.net/shop/category/home-decor-mirrors-76",
           "https://www.linenuniverse.net/shop/category/home-decor-wall-decor-81",
           "https://www.linenuniverse.net/shop/category/kitchen-kitchen-curtains-82",
-          "https://www.linenuniverse.net/shop/category/kitchen-kitchenware-84",
           "https://www.linenuniverse.net/shop/category/mats-111",
-          "https://www.linenuniverse.net/shop/category/rugs-bamboo-collection-91",
-          "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92",
           "https://www.linenuniverse.net/shop/category/rugs-empire-collection-rugs-93",
           "https://www.linenuniverse.net/shop/category/rugs-kitchen-rugs-mats-97",
           "https://www.linenuniverse.net/shop/category/rugs-mohawk-rugs-98",
           "https://www.linenuniverse.net/shop/category/rugs-shaggy-collection-rugs-99"
-        ],
-        "newly_detected": [],
-        "no_longer_detected": [],
-        "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
-      },
-      {
-        "id": "duplicate-page-titles",
-        "persisting": [],
-        "newly_detected": [],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/shop/hd-52s4-orange-brown-gold-four-piece-ceramic-vase-set-12-19642",
-          "https://www.linenuniverse.net/shop/hd-53s4-orange-brown-gold-four-piece-ceramic-vase-accessory-set-10-19643"
         ],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
@@ -589,15 +404,7 @@
           "https://www.linenuniverse.net/shop/category/sheet-sets-65"
         ],
         "newly_detected": [],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/shop/category/blankets-throws-66",
-          "https://www.linenuniverse.net/shop/category/comforters-60",
-          "https://www.linenuniverse.net/shop/category/decorative-pillows-75",
-          "https://www.linenuniverse.net/shop/category/grommet-panels-69",
-          "https://www.linenuniverse.net/shop/category/outdoor-mats-101",
-          "https://www.linenuniverse.net/shop/category/rod-pocket-panels-68",
-          "https://www.linenuniverse.net/shop/category/vases-80"
-        ],
+        "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
@@ -610,13 +417,25 @@
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
+        "id": "missing-meta-descriptions",
+        "persisting": [],
+        "newly_detected": [
+          "https://www.linenuniverse.net/shop/alv-fxp-03in-ho-aloe-vera-faux-plant-20152",
+          "https://www.linenuniverse.net/shop/artificial-plants-20135",
+          "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
+          "https://www.linenuniverse.net/shop/ech-fxp-03in-ho-echeveria-faux-plant-assortted-succulent-collection-20164"
+        ],
+        "no_longer_detected": [],
+        "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
+      },
+      {
         "id": "sitemap-redirect-urls",
-        "persisting": [
+        "persisting": [],
+        "newly_detected": [],
+        "no_longer_detected": [
           "https://www.linenuniverse.net/blog",
           "https://www.linenuniverse.net/calendar"
         ],
-        "newly_detected": [],
-        "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       }
     ]
