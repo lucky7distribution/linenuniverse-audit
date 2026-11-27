@@ -28,6 +28,7 @@ jobs:
         run: |
           python -m unittest discover -s tests
           node --test tests/audit-loader.test.cjs
+          node --test tests/issue-tracker.test.cjs
       - name: Crawl fresh public evidence and build reports
         run: python scripts/run_audit.py
       - name: Verify the dashboard with the new dataset

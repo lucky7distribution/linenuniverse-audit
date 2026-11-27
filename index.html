@@ -531,6 +531,31 @@
         font-weight: 650;
       }
 
+      .checklist-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; padding: 16px 16px 0; }
+      .checklist-count { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fafcfb; }
+      .checklist-count strong { display: block; margin-top: 5px; font-size: 23px; color: #243b2d; }
+      .checklist-count.solved { background: #e9f7ee; }
+      .checklist-note, .checklist-message { padding: 0 16px; font-size: 12px; line-height: 1.6; color: #53665b; }
+      .checklist-message { color: #964320; }
+      .checklist-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 16px 16px; }
+      .checklist-toolbar label { cursor: pointer; display: inline-flex; align-items: center; }
+      .url-checks { list-style: none; padding: 0; margin: 12px 0; max-height: 460px; overflow-y: auto; }
+      .url-check { border: 1px solid #dde5e0; border-radius: 8px; padding: 10px; margin-bottom: 8px; background: #fff; }
+      .url-check a { display: block; overflow-wrap: anywhere; font-size: 12px; }
+      .url-check.solved { border-color: #8fc8a3; background: #edf9f1; }
+      .url-check.revision { border-color: #e0a09b; background: #fff4f2; }
+      .url-check.ready { border-color: #b8cbe9; background: #f2f6ff; }
+      .check-status { display: inline-block; margin: 0 0 6px; font-size: 11px; font-weight: 700; }
+      .url-check.solved .check-status { color: #19673b; }
+      .url-check.revision .check-status { color: #9c3129; }
+      .url-check.ready .check-status { color: #284f8b; }
+      .check-action { display: flex; gap: 8px; align-items: center; font-size: 12px; margin-top: 8px; cursor: pointer; }
+      .check-action input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #237b58; }
+      .check-reason { font-size: 11px; margin-top: 5px; color: #52665b; }
+      .all-sources { max-height: 220px; overflow: auto; font-size: 11px; }
+      .all-sources a { display: block; overflow-wrap: anywhere; margin: 6px 0; }
+      #issues .url-cell { max-width: 720px; }
+
       .issue-details {
         margin-top: 6px;
         color: #67746c;
@@ -829,6 +854,21 @@
             <span class="section-note" id="issue-count">Loading…</span>
           </div>
           <section class="panel full-width" id="issues" aria-label="Verified issues">
+            <div class="checklist-counts" aria-label="URL checklist progress" aria-live="polite">
+              <div class="checklist-count">Total URL checks<strong id="check-total">0</strong></div>
+              <div class="checklist-count">Pending<strong id="check-pending">0</strong></div>
+              <div class="checklist-count">Ready for recheck<strong id="check-ready">0</strong></div>
+              <div class="checklist-count">Needs revision<strong id="check-revision">0</strong></div>
+              <div class="checklist-count solved">Verified solved<strong id="check-solved">0</strong></div>
+              <div class="checklist-count">Not verified<strong id="check-unverified">0</strong></div>
+            </div>
+            <p class="checklist-note">Tick a URL after making its changes. It stays <strong>Ready for recheck</strong> until a new crawl verifies it. A passed check turns green; a failed check is unchecked and marked <strong>Needs revision</strong>. Pending includes ready, revision and unverified checks. Counts are per issue + URL, so one page can have several checks.</p>
+            <div class="checklist-toolbar">
+              <button id="export-checklist" class="download-link" type="button">Export checklist backup</button>
+              <label class="download-link">Import checklist backup<input id="import-checklist" type="file" accept="application/json,.json" hidden /></label>
+              <span class="section-note">Ticks save in this browser across deployments. Use a backup to move to another browser/device.</span>
+            </div>
+            <p id="checklist-message" class="checklist-message" role="status"></p>
             <div class="table-tools">
               <input id="issue-search" type="search" placeholder="Search issues or affected URLs" aria-label="Search issues" />
               <select id="issue-category" aria-label="Filter issues by category">
@@ -840,6 +880,11 @@
                 <option value="Medium">Medium</option>
                 <option value="Low">Low</option>
               </select>
+              <select id="issue-progress" aria-label="Filter URL checks by progress">
+                <option value="">All progress</option><option value="pending">All pending</option>
+                <option value="ready">Ready for recheck</option><option value="revision">Needs revision</option>
+                <option value="solved">Verified solved</option><option value="unverified">Not verified</option>
+              </select>
             </div>
             <div class="table-wrap">
               <table>
@@ -847,7 +892,7 @@
                   <tr>
                     <th scope="col">Severity</th>
                     <th scope="col">Finding &amp; evidence</th>
-                    <th scope="col">Affected URLs</th>
+                    <th scope="col">URL progress</th>
                     <th scope="col">Confidence</th>
                   </tr>
                 </thead>
@@ -892,6 +937,7 @@
               </table>
             </div>
             <div class="pagination">
+              <label>Show <select id="url-page-size" aria-label="URLs per page"><option value="all">All URLs</option><option value="50">50 per page</option><option value="100">100 per page</option></select></label>
               <span id="url-page-status">Page 1</span>
               <button id="url-previous" type="button" disabled>Previous</button>
               <button id="url-next" type="button" disabled>Next</button>
@@ -929,9 +975,15 @@
       </main>
     </div>
     <script src="/audit-loader.js?v=20261119"></script>
+    <script src="/issue-tracker.js?v=20261127"></script>
     <script>
       const byId = (id) => document.getElementById(id);
-      const pageSize = 50;
+      let pageSize = Infinity;
+      let checklistStorage;
+      try { checklistStorage = globalThis.localStorage; } catch {}
+      const savedChecklist = LinenIssueTracker.read(checklistStorage);
+      let checklist = savedChecklist.state;
+      let checklistError = savedChecklist.error || "";
       let auditData;
       let urlInventory = [];
       let urlPage = 0;
@@ -979,12 +1031,28 @@
         const query = byId("issue-search").value.trim().toLowerCase();
         const category = byId("issue-category").value;
         const severity = byId("issue-severity").value;
-        const filtered = auditData.issues
+        const progress = byId("issue-progress").value;
+        const counts = LinenIssueTracker.counts(checklist);
+        for (const name of ["total", "pending", "ready", "revision", "solved", "unverified"]) setMetric(`check-${name}`, counts[name]);
+        byId("checklist-message").textContent = checklistError;
+        const groups = new Map(auditData.issues.map(item => [item.id, { ...item, checks: [] }]));
+        for (const item of Object.values(checklist.items)) {
+          if (!groups.has(item.issue_id)) groups.set(item.issue_id, { ...(auditData.tracking?.groups[item.issue_id] || {}), id: item.issue_id, title: item.title, category: item.category, severity: item.severity, checks: [] });
+          groups.get(item.issue_id).checks.push(item);
+        }
+        const filtered = [...groups.values()]
           .filter((item) => !category || item.category === category)
           .filter((item) => !severity || item.severity === severity)
-          .filter((item) => !query || JSON.stringify(item).toLowerCase().includes(query))
+          .map(item => ({ ...item, checks: item.checks.filter(check =>
+            (!progress || (progress === "pending" ? check.status !== "solved" : check.status === progress)) &&
+            (!query || [item.title, item.evidence, item.recommended_fix, check.url].join(" ").toLowerCase().includes(query))) }))
+          .filter(item => item.checks.length)
           .sort((a, b) => severityRank(a.severity) - severityRank(b.severity));
         const body = byId("issue-rows");
+        const openLists = new Map(filtered.map(item => {
+          const old = byId(`checks-${item.id}`);
+          return [item.id, { open: old?.open || false, scroll: old?.lastElementChild?.scrollTop || 0 }];
+        }));
         body.replaceChildren();
         byId("issue-count").textContent = `${filtered.length} issue groups shown`;
         if (!filtered.length) {
@@ -1008,45 +1076,72 @@
           const summary = document.createElement("summary");
           summary.textContent = "Evidence & recommended fix";
           details.appendChild(summary);
-          addText(details, "p", "", item.evidence);
-          addText(details, "p", "", `${item.finding_status || "Confirmed"} · Last checked ${item.last_verified_at || auditData.audit.completed_at}`);
-          addText(details, "p", "", `Recommended: ${item.recommended_fix}`);
+          if (item.evidence) addText(details, "p", "", item.evidence);
+          const activeFinding = auditData.issues.some(current => current.id === item.id);
+          addText(details, "p", "", activeFinding
+            ? `${item.finding_status || "Confirmed"} · Last checked ${item.last_verified_at || auditData.audit.completed_at}`
+            : `Historical finding · Earlier evidence: ${item.last_verified_at || "previous audit"}. See each URL's latest verification below.`);
+          if (item.recommended_fix) addText(details, "p", "", `Recommended: ${item.recommended_fix}`);
           if (item.implementation_type) {
             addText(details, "p", "", `Likely implementation area: ${item.implementation_type}`);
           }
           for (const entry of (item.redirects || [])) {
             const p = addText(details, "p", "", "Final destination: ");
             addUrlLink(p, entry.final_url);
-            for (const source of entry.source_page_samples || []) {
-              const sourceRow = addText(details, "p", "", "Linked from: ");
-              addUrlLink(sourceRow, source);
-            }
+            addSourceLinks(details, entry.source_pages || entry.source_page_samples || []);
           }
           for (const reference of item.reference_urls || []) {
             const p = addText(details, "p", "", "Reference: ");
             addUrlLink(p, reference);
           }
-          const samples = item.affected_urls.slice(0, 5);
-          if (samples.length) {
-            const list = document.createElement("div");
-            list.className = "issue-url-list";
-            for (const url of samples) addUrlLink(list, url, new URL(url).pathname);
-            details.appendChild(list);
-          }
-          if (item.source_page_samples?.length) {
-            addText(details, "p", "", `Sample source pages (${item.source_page_count} total):`);
-            const sources = document.createElement("div");
-            sources.className = "issue-url-list";
-            for (const url of item.source_page_samples.slice(0, 5)) {
-              addUrlLink(sources, url, new URL(url).pathname);
-            }
-            details.appendChild(sources);
-          }
+          addSourceLinks(details, item.source_pages || item.source_page_samples || []);
           findingCell.appendChild(details);
-
-          row.insertCell().textContent = item.affected_url_count.toLocaleString("en-US");
-          row.insertCell().textContent = `${item.confidence}/10`;
+          const urlDetails = document.createElement("details");
+          urlDetails.className = "issue-details";
+          urlDetails.id = `checks-${item.id}`;
+          urlDetails.open = Boolean(query || progress || openLists.get(item.id)?.open);
+          addText(urlDetails, "summary", "", `All ${item.checks.length} URL checks — open checklist`);
+          const list = document.createElement("ul"); list.className = "url-checks";
+          for (const check of item.checks) {
+            const entry = document.createElement("li"); entry.className = `url-check ${check.status}`;
+            const labels = { pending: "○ Pending", ready: "↻ Ready for recheck", revision: "✕ Needs revision — check again", solved: "✓ Verified solved", unverified: "? Not verified — recheck needed" };
+            addText(entry, "span", "check-status", labels[check.status]);
+            addUrlLink(entry, check.url);
+            const label = document.createElement("label"); label.className = "check-action";
+            const input = document.createElement("input"); input.type = "checkbox";
+            input.id = `check-${encodeURIComponent(LinenIssueTracker.key(check.issue_id, check.url))}`;
+            input.checked = ["ready", "solved"].includes(check.status); input.disabled = check.status === "solved";
+            input.setAttribute("aria-label", `Changes made; request recheck for ${item.title}: ${check.url}`);
+            input.addEventListener("change", () => {
+              if (checklistStorage) {
+                const latest = LinenIssueTracker.read(checklistStorage);
+                if (!latest.error) checklist = LinenIssueTracker.reconcile(auditData, latest.state);
+              }
+              checklist = LinenIssueTracker.mark(checklist, LinenIssueTracker.key(check.issue_id, check.url), input.checked, auditData.audit);
+              checklistError = LinenIssueTracker.write(checklist, checklistStorage) || "";
+              renderIssues();
+              byId(input.id)?.focus?.({ preventScroll: true });
+            });
+            label.appendChild(input); addText(label, "span", "", check.status === "solved" ? "Passed the latest audit" : "Changes made — request recheck");
+            entry.appendChild(label);
+            addText(entry, "div", "check-reason", check.status === "ready" ? "Waiting for a new crawl after your changes. Reloading the same report does not recheck the website." : check.verification_reason || "Latest audit still detects this issue.");
+            if (check.checked_at) addText(entry, "div", "check-reason", `Audit checked: ${new Date(check.checked_at).toLocaleString()}`);
+            list.appendChild(entry);
+          }
+          urlDetails.appendChild(list); findingCell.appendChild(urlDetails);
+          list.scrollTop = openLists.get(item.id)?.scroll || 0;
+          const solved = item.checks.filter(check => check.status === "solved").length;
+          row.insertCell().textContent = `${item.checks.length - solved} pending / ${solved} solved`;
+          row.insertCell().textContent = item.confidence ? `${item.confidence}/10` : "—";
         }
+      }
+
+      function addSourceLinks(parent, urls) {
+        if (!urls.length) return;
+        const details = document.createElement("details"); details.className = "all-sources";
+        addText(details, "summary", "", `All ${urls.length} source page links`);
+        for (const url of urls) addUrlLink(details, url);
+        parent.appendChild(details);
       }
 
       function renderUrlInventory() {
@@ -1070,9 +1165,10 @@
               : String(left).localeCompare(String(right));
             return comparison * urlSortDirection;
           });
-        const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+        const size = Number.isFinite(pageSize) ? pageSize : Math.max(1, filtered.length);
+        const pageCount = Math.max(1, Math.ceil(filtered.length / size));
         urlPage = Math.min(urlPage, pageCount - 1);
-        const visible = filtered.slice(urlPage * pageSize, (urlPage + 1) * pageSize);
+        const visible = filtered.slice(urlPage * size, (urlPage + 1) * size);
         const body = byId("url-rows");
         body.replaceChildren();
         byId("url-count").textContent = `${filtered.length.toLocaleString("en-US")} URLs shown`;
@@ -1141,6 +1237,8 @@
           const loaded = await LinenAuditData.load();
           auditData = loaded.summary;
           urlInventory = loaded.inventory;
+          checklist = LinenIssueTracker.reconcile(auditData, checklist);
+          checklistError = LinenIssueTracker.write(checklist, checklistStorage) || checklistError;
           byId("download-summary").href = loaded.manifest.summary_url;
           byId("download-inventory").href = loaded.manifest.inventory_url;
           byId("data-error").classList.remove("visible");
@@ -1191,7 +1289,7 @@
           }
           for (const category of score?.unscored || []) addCoverageRow(byId("score-categories"), `${category.label} · weight ${category.weight}`, "Unscored");
 
-          const categories = [...new Set(auditData.issues.map((item) => item.category))].sort();
+          const categories = [...new Set(Object.values(checklist.items).map((item) => item.category))].sort();
           for (const value of categories) {
             const option = document.createElement("option");
             option.value = value;
@@ -1267,6 +1365,28 @@
       byId("issue-search").addEventListener("input", renderIssues);
       byId("issue-category").addEventListener("change", renderIssues);
       byId("issue-severity").addEventListener("change", renderIssues);
+      byId("issue-progress").addEventListener("change", renderIssues);
+      byId("url-page-size").addEventListener("change", () => {
+        pageSize = byId("url-page-size").value === "all" ? Infinity : Number(byId("url-page-size").value);
+        urlPage = 0; renderUrlInventory();
+      });
+      byId("export-checklist").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(checklist, null, 2)], { type: "application/json" });
+        const link = document.createElement("a"); link.href = URL.createObjectURL(blob);
+        link.download = "linen-audit-checklist.json"; link.click();
+        window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      });
+      byId("import-checklist").addEventListener("change", async (event) => {
+        const file = event.target.files[0]; if (!file || !auditData) return;
+        try {
+          if (file.size > 10000000) throw new Error("Checklist backup must be smaller than 10 MB.");
+          const imported = LinenIssueTracker.parseBackup(await file.text());
+          const merged = { version: 1, items: { ...checklist.items, ...imported.items } };
+          checklist = LinenIssueTracker.reconcile(auditData, merged);
+          checklistError = LinenIssueTracker.write(checklist, checklistStorage) || "Checklist imported and compared with the latest published audit.";
+        } catch (error) { checklistError = error.message; }
+        event.target.value = ""; renderIssues();
+      });
       byId("url-search").addEventListener("input", () => {
         urlPage = 0;
         renderUrlInventory();
@@ -1300,6 +1420,11 @@
       });
       byId("download-issues").addEventListener("click", () => { if (auditData) downloadIssueCsv(); });
       byId("reload-results").addEventListener("click", loadDashboard);
+      window.addEventListener?.("storage", (event) => {
+        if (event.key !== LinenIssueTracker.STORAGE_KEY || !auditData) return;
+        const latest = LinenIssueTracker.read(checklistStorage);
+        if (!latest.error) { checklist = LinenIssueTracker.reconcile(auditData, latest.state); renderIssues(); }
+      });
       loadDashboard();
     </script>
   </body>

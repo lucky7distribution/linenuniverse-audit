@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from extended_checks import build_issues, measured_score
+from issue_tracking import build_tracking
 
 
 def load_jsonl(path: Path) -> tuple[dict, list[dict], dict | None]:
@@ -216,12 +217,14 @@ def main() -> None:
             ),
             source_page_count=len(source_pages),
             source_page_samples=source_pages[:10],
+            source_pages=source_pages,
             destinations=[
                 {
                     "url": page["url"],
                     "status": page.get("status"),
                     "source_page_count": page.get("source_page_count", 0),
                     "source_page_samples": page.get("source_pages", [])[:10],
+                    "source_pages": page.get("source_pages", []),
                 }
                 for page in broken_categories
             ],
@@ -249,6 +252,7 @@ def main() -> None:
                     "redirect_chain": page.get("redirect_chain", []),
                     "source_page_count": page.get("source_page_count", 0),
                     "source_page_samples": page.get("source_pages", [])[:10],
+                    "source_pages": page.get("source_pages", []),
                 }
                 for page in redirected_categories
             ],
@@ -530,6 +534,7 @@ def main() -> None:
     }
     data["score"] = measured_score(pages, categories, issues)
     data["comparison"] = compare_runs(previous, data)
+    data["tracking"] = build_tracking(previous, data, pages, categories)
     for row in inventory:
         record = next(page for page in [*pages, *categories] if page["url"] == row["url"])
         row["checked_at"] = record.get("checked_at")

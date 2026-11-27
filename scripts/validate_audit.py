@@ -24,6 +24,15 @@ def main():
         assert item["affected_url_count"] == len(set(item["affected_urls"])) > 0
         assert item["last_verified_at"] == data["audit"]["completed_at"]
         assert all(url in {row["url"] for row in inventory} for url in item["affected_urls"])
+    if tracking := data.get('tracking'):
+        records = tracking['items']
+        keys = {(row['issue_id'], row['url']) for row in records}
+        assert len(keys) == len(records), 'Checklist contains duplicate URL checks'
+        failing = {(row['issue_id'], row['url']) for row in records if row['outcome'] == 'failing'}
+        expected = {(item['id'], url) for item in data['issues'] for url in item['affected_urls']}
+        assert failing == expected, 'Checklist findings do not match audit evidence'
+        assert all(row['outcome'] in {'failing', 'passed', 'unverified'} and row['issue_id'] in tracking['groups']
+                   and row['run_id'] == manifest['run_id'] and row['checked_at'] == data['audit']['completed_at'] for row in records)
     if score := data.get("score"):
         measured = []
         for category in score["categories"]:

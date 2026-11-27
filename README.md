@@ -92,12 +92,39 @@ These checks do not replace full rich-results validation or legal review.
 Redirect findings include actual source-page samples to avoid assuming every
 link comes from navigation.
 
+## URL checklist and resolution verification
+
+Every issue exposes its full affected URL list as clickable links with one checkbox
+per issue + URL. Source-page lists are also complete where the crawler collected them.
+The URL explorer defaults to all URLs, with optional 50/100-row pagination.
+
+Tick **Changes made — request recheck** after editing Odoo. This is a request, not a
+claim that the issue has passed. Browser localStorage preserves requests across reloads
+and deployments at the same origin. Export/import a JSON checklist backup to transfer
+progress to another browser/device; there is no shared account database or automatic
+cross-device sync. Storage failures are displayed; use export before leaving.
+
+Run `python scripts/run_audit.py`, validate, commit and push the new audit as usual.
+`scripts/issue_tracking.py` carries historical issue/URL pairs into each new report.
+A later fresh passing check becomes **Verified solved** (green). A requested fix that
+still fails is unchecked and becomes **Needs revision**. The same report, an older
+report, or a crawl already underway when the checkbox was ticked cannot verify a request.
+Missing coverage, HTTP errors and missing schema evidence stay **Not verified**.
+Removed navigation links can pass the navigation check only after a complete successful
+source-page crawl; the UI explicitly distinguishes that from proving the old URL works.
+
+Counts are URL checks, not distinct pages or issue groups. Pending includes ready,
+revision and unverified checks. Checking a box never changes the measured audit score.
+Solved rows remain visible and can regress to Needs revision if a later audit fails.
+Imports are validated and cannot override fresh audit outcomes with claimed solutions.
+
 ## Verify locally
 
 ```powershell
 python -m unittest discover -s tests
 node --test tests/audit-loader.test.cjs
 node --test tests/dashboard.test.cjs
+node --test tests/issue-tracker.test.cjs
 python scripts/validate_audit.py
 python -m http.server 8080
 ```
