@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from extended_checks import build_issues, measured_score
 
 
 def load_jsonl(path: Path) -> tuple[dict, list[dict], dict | None]:
@@ -233,12 +234,12 @@ def main() -> None:
             "Medium",
             9,
             (
-                f"{len(redirected_categories)} of {len(categories)} linked category paths "
+                f"{len(redirected_categories)} of {len(categories)} linked non-sitemap category paths "
                 "redirected before reaching a successful page."
             ),
             sorted(page["url"] for page in redirected_categories),
             (
-                "Update shared Odoo menu and category links to use the final destination URLs "
+                "Update the links in the actual source page, product description or shared menu to use the final destination URLs "
                 "and avoid unnecessary redirects."
             ),
             redirects=[
@@ -247,6 +248,7 @@ def main() -> None:
                     "final_url": page.get("final_url"),
                     "redirect_chain": page.get("redirect_chain", []),
                     "source_page_count": page.get("source_page_count", 0),
+                    "source_page_samples": page.get("source_pages", [])[:10],
                 }
                 for page in redirected_categories
             ],
@@ -364,6 +366,8 @@ def main() -> None:
         "Keep empty alt text for decorative or redundant images; describe meaningful images. Do not fill decorative alt text just to clear a counter.",
         image_count=len(empty_alt), images=empty_alt, finding_status="Needs review",
     ))
+    additional_issues, extended_results = build_issues(html_pages, issue)
+    issues.extend(additional_issues)
     issues = [item for item in issues if item["affected_url_count"] > 0]
     for item in issues:
         item.setdefault("finding_status", "Confirmed")
@@ -483,7 +487,7 @@ def main() -> None:
                 "Missing alt attributes and explicitly empty alt text are now counted separately; old combined alt counts are not directly comparable.",
                 "Cache bypass prevents response reuse in this crawler; application-side generated caches cannot be purged through public HTTP requests.",
                 "Query-string and paginated category URLs were excluded from the linked-category pass.",
-                "External links, performance/Core Web Vitals, rendered/mobile behavior, structured data validation, and authenticated Odoo settings have not yet been audited.",
+                "External links, performance/Core Web Vitals, rendered/mobile behavior, full Google structured-data validation, and authenticated Odoo settings have not been audited. Product schema checks cover only the documented source fields.",
                 "Google indexation, traffic, rankings, and revenue data were not available.",
             ],
         },
@@ -508,16 +512,23 @@ def main() -> None:
             "images_empty_alt_review": len(empty_alt),
             "images_explicitly_decorative": decorative_count,
             "sitemap_entries_missing_lastmod": sum(not page.get("lastmod") for page in pages),
+            "product_pages_checked": len(extended_results["products"]),
+            "product_description_gaps": len(extended_results["missing_descriptions"]),
+            "variant_group_identifier_gaps": len(extended_results["group_missing"]),
+            "offer_availability_gaps": len(extended_results["offer_missing"]),
+            "policy_business_identity_review": len(extended_results["other_business"]),
+            "default_terms_pages": len(extended_results["default_terms"]),
         },
         "issues": issues,
         "unscored_assessments": [
             "Performance and Core Web Vitals",
-            "Structured data validity",
+            "Full Google structured-data validity (source field checks are measured separately)",
             "External link status",
             "Rendered/mobile functionality",
             "Google Search Console/indexation",
         ],
     }
+    data["score"] = measured_score(pages, categories, issues)
     data["comparison"] = compare_runs(previous, data)
     for row in inventory:
         record = next(page for page in [*pages, *categories] if page["url"] == row["url"])
@@ -558,10 +569,10 @@ def main() -> None:
                         "summary_url": f"/audit-data/runs/{stored.parent.name}/dashboard-summary.json",
                         "inventory_url": f"/audit-data/runs/{stored.parent.name}/url-inventory.json",
                         "metrics": saved["metrics"]})
-    (args.output.parent / "history.json").write_text(json.dumps(sorted(history, key=lambda item: item["completed_at"], reverse=True), indent=2) + "\n", encoding="utf-8")
+    (args.output.parent / "history.json").write_text(json.dumps(sorted(history, key=lambda item: item["completed_at"], reverse=True), indent=2) + "\n", encoding="utf-8", newline="\n")
     pointer = args.output.parent / "latest.json"
     temporary = pointer.with_suffix(".tmp")
-    temporary.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     os.replace(temporary, pointer)
     print(f"Saved dashboard data: {args.output.resolve()}")
     print(f"Saved URL inventory: {inventory_path.resolve()} ({len(inventory)} URLs)")

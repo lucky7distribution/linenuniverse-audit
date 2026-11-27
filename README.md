@@ -56,8 +56,41 @@ markers are excluded, and empty alternatives require contextual review.
 The older combined missing/empty-alt count is not directly comparable.
 
 External-link status, full schema validation, rendered/mobile functionality,
-Core Web Vitals and Google indexing/traffic remain unmeasured. No overall score
-is invented. This update does not implement every feature in the master brief.
+Core Web Vitals and Google indexing/traffic remain unmeasured. This update does
+not implement every feature in the master brief.
+
+## Measured score and extended checks
+
+The custom **Measured audit score** uses methodology `public-checks-v1`:
+average applicable URL pass rates within each category, weight their unrounded
+rates, divide by the available weight and round the result to a whole number.
+The report exposes every rule's numerator and denominator. Empty populations
+are unscored. It is not a Google, Lighthouse or complete website-health score.
+No historical score comparison is available before this methodology.
+
+| Measured category | Weight | Checks |
+| --- | ---: | --- |
+| Crawlability | 20 | Sitemap HTTP status, redirects, noindex |
+| Canonical markup | 15 | One canonical matching final URL |
+| On-page metadata and headings | 15 | Title, description, H1, exact metadata duplicates |
+| Product description content | 15 | Text in dedicated ecommerce/website description containers |
+| Linked category destinations | 10 | All currently linked category HTTP status and redirects, using sitemap and supplemental evidence |
+| Product schema field checks | 5 | JSON-LD parsing, Product/ProductGroup, group identifiers, offer availability |
+
+These measured categories cover up to 80 of the reference 100 weight points.
+Performance (10), rendered functionality/UX (5), and accessibility/security (5)
+remain unscored. Coverage is not a statistical confidence estimate.
+
+Five additional checks read fresh public HTML: missing ProductGroup identifiers,
+omitted offer availability, empty dedicated product descriptions, another
+business named in Terms of Service, and editor instructions left in sales terms.
+Availability is recommended markup, not a critical Google eligibility error.
+The policy business identity requires owner review; its legal relationship is
+unknown. Policy content and contextual empty-alt reviews do not reduce the score.
+Descriptions require verified product facts, not generated specifications.
+These checks do not replace full rich-results validation or legal review.
+Redirect findings include actual source-page samples to avoid assuming every
+link comes from navigation.
 
 ## Verify locally
 

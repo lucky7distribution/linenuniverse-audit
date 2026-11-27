@@ -1,8 +1,8 @@
 {
-  "run_id": "20261124T182958Z-9a2cb712",
-  "completed_at": "2026-11-24T18:34:52.054307+00:00",
-  "summary_url": "/audit-data/runs/20261124T182958Z-9a2cb712/dashboard-summary.json",
-  "inventory_url": "/audit-data/runs/20261124T182958Z-9a2cb712/url-inventory.json",
-  "summary_sha256": "041e15c654f023ed944ffbdecb76f4bcc769469e04d34a51b4237e18f1cf4f97",
-  "inventory_sha256": "0603d2c71f59cbf0f0684cbea2ece199a1c5f842995ab07a53b26cc340ba1646"
+  "run_id": "20261127T143617Z-483062a8",
+  "completed_at": "2026-11-27T14:40:39.454911+00:00",
+  "summary_url": "/audit-data/runs/20261127T143617Z-483062a8/dashboard-summary.json",
+  "inventory_url": "/audit-data/runs/20261127T143617Z-483062a8/url-inventory.json",
+  "summary_sha256": "65aacad01a348944c508d73039245aea9bbb7fccdb6b07560c227eb2737a89bc",
+  "inventory_sha256": "3c9c33bc4f67fc0f2be05a9324b25aa0fd40067e32ae19f9e61a3accbb9f0f19"
 }

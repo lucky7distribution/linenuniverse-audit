@@ -68,9 +68,28 @@ class PageParser(HTMLParser):
         self._heading: str | None = None
         self._heading_parts: list[str] = []
         self._current_link: int | None = None
+        self.structured_data: list[object] = []
+        self.structured_data_errors: list[str] = []
+        self._jsonld: list[str] | None = None
+        self._stack: list[tuple[str, bool]] = []
+        self._skip_text = 0
+        self._body_text: list[str] = []
+        self._description_text: list[str] = []
+        self.description_container_present = False
+        self.product_detail_present = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == 'script' and (values.get('type') or '').lower() == 'application/ld+json':
+            self._jsonld = []
+        if tag in {'script', 'style', 'head'}:
+            self._skip_text += 1
+        is_description = (values.get('id') in {'l7_product_description', 'product_full_description', 'product_description'}
+                          or values.get('data-oe-field') in {'description_ecommerce', 'website_description'})
+        self.description_container_present |= is_description
+        self.product_detail_present |= values.get('id') == 'product_detail'
+        if tag not in {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}:
+            self._stack.append((tag, is_description or bool(self._stack and self._stack[-1][1])))
         if tag == "title":
             self._in_title = True
         if tag in self.headings:
@@ -99,6 +118,18 @@ class PageParser(HTMLParser):
             )
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == 'script' and self._jsonld is not None:
+            try:
+                self.structured_data.append(json.loads(''.join(self._jsonld)))
+            except (ValueError, TypeError) as error:
+                self.structured_data_errors.append(str(error)[:160])
+            self._jsonld = None
+        if tag in {'script', 'style', 'head'}:
+            self._skip_text = max(0, self._skip_text - 1)
+        for index in range(len(self._stack) - 1, -1, -1):
+            if self._stack[index][0] == tag:
+                self._stack = self._stack[:index]
+                break
         if tag == "title":
             self._in_title = False
         if tag == "a":
@@ -110,6 +141,12 @@ class PageParser(HTMLParser):
             self._heading_parts = []
 
     def handle_data(self, data: str) -> None:
+        if self._jsonld is not None:
+            self._jsonld.append(data)
+        if not self._skip_text and data.strip():
+            self._body_text.append(data)
+            if self._stack and self._stack[-1][1]:
+                self._description_text.append(data)
         if self._in_title:
             self.title_parts.append(data)
         if self._heading:
@@ -246,6 +283,19 @@ def page_record(entry: dict[str, str | None]) -> dict[str, object]:
                     "internal_links": internal_links,
                     "external_links": external_links,
                     "images": parser.images,
+                    "extended_checks_version": 1,
+                    "structured_data": parser.structured_data,
+                    "structured_data_errors": parser.structured_data_errors,
+                    "content_signals": {
+                        "product_detail_present": parser.product_detail_present,
+                        "description_container_present": parser.description_container_present,
+                        "description_text": ' '.join(' '.join(parser._description_text).split()),
+                        "other_business_mentions": ' '.join(parser._body_text).casefold().count('prestige furniture and home decor'),
+                        "default_terms_markers": [marker for marker in (
+                            'You should update this document to reflect your T&C.',
+                            'Below text serves as a suggestion',
+                        ) if marker.casefold() in ' '.join(parser._body_text).casefold()],
+                    },
                 }
             )
     except (urllib.error.URLError, TimeoutError, ValueError, OSError) as error:
