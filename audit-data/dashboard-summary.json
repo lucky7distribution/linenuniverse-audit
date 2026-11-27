@@ -1,15 +1,15 @@
 {
   "audit": {
-    "run_id": "20261127T143617Z-483062a8",
+    "run_id": "20261127T153225Z-ffbda8c8",
     "cache_policy": "Unique per-request query nonce, no-cache/no-store headers, no local response reuse; response cache headers and SHA-256 recorded. Origin-generated caches cannot be forcibly purged by this public crawler.",
     "source_crawl_files": [
-      "sitemap-crawl-20261127T143617Z-13500865.jsonl",
-      "linked-category-crawl-20261127T143617Z-13500865.jsonl"
+      "sitemap-crawl-20261127T153225Z-1bd30e55.jsonl",
+      "linked-category-crawl-20261127T153225Z-1bd30e55.jsonl"
     ],
     "site": "https://www.linenuniverse.net/",
-    "started_at": "2026-11-27T14:36:19.799406+00:00",
-    "completed_at": "2026-11-27T14:40:39.454911+00:00",
-    "duration_seconds": 258,
+    "started_at": "2026-11-27T15:32:28.393216+00:00",
+    "completed_at": "2026-11-27T15:36:56.088775+00:00",
+    "duration_seconds": 266,
     "scope": "Sitemap crawl plus linked category URLs without query strings or pagination.",
     "sitemap_entries": 439,
     "unique_sitemap_urls": 439,
@@ -39,7 +39,7 @@
     "html_pages": 438,
     "sitemap_http_errors": 0,
     "cross_host_canonicals": 0,
-    "missing_meta_descriptions": 28,
+    "missing_meta_descriptions": 0,
     "duplicate_title_groups": 2,
     "duplicate_title_urls": 5,
     "duplicate_description_groups": 1,
@@ -113,50 +113,7 @@
       ],
       "implementation_type": "Shared Odoo navigation/category configuration",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
-    },
-    {
-      "id": "missing-meta-descriptions",
-      "title": "HTML pages are missing meta descriptions",
-      "category": "On-page SEO",
-      "severity": "Medium",
-      "confidence": 10,
-      "evidence": "28 of 438 sitemap HTML pages have no meta description.",
-      "affected_url_count": 28,
-      "affected_urls": [
-        "https://www.linenuniverse.net/shop/category/accent-rug-51",
-        "https://www.linenuniverse.net/shop/category/automotive-115",
-        "https://www.linenuniverse.net/shop/category/bag-54",
-        "https://www.linenuniverse.net/shop/category/bags-55",
-        "https://www.linenuniverse.net/shop/category/bedding-quilts-61",
-        "https://www.linenuniverse.net/shop/category/blanket-49",
-        "https://www.linenuniverse.net/shop/category/home-decor-mirrors-76",
-        "https://www.linenuniverse.net/shop/category/home-decor-wall-decor-81",
-        "https://www.linenuniverse.net/shop/category/home-essentials-46",
-        "https://www.linenuniverse.net/shop/category/kitchen-collection-44",
-        "https://www.linenuniverse.net/shop/category/kitchen-collection-aprons-mitts-63",
-        "https://www.linenuniverse.net/shop/category/kitchen-kitchen-curtains-82",
-        "https://www.linenuniverse.net/shop/category/kitchen-mats-32",
-        "https://www.linenuniverse.net/shop/category/liner-117",
-        "https://www.linenuniverse.net/shop/category/mats-111",
-        "https://www.linenuniverse.net/shop/category/mats-bath-rugs-mats-112",
-        "https://www.linenuniverse.net/shop/category/mats-outdoor-mats-116",
-        "https://www.linenuniverse.net/shop/category/placemats-104",
-        "https://www.linenuniverse.net/shop/category/rugs-empire-collection-rugs-93",
-        "https://www.linenuniverse.net/shop/category/rugs-kitchen-rugs-mats-97",
-        "https://www.linenuniverse.net/shop/category/rugs-mohawk-rugs-98",
-        "https://www.linenuniverse.net/shop/category/rugs-shaggy-collection-rugs-99",
-        "https://www.linenuniverse.net/shop/category/shower-curtains-window-curtain-38",
-        "https://www.linenuniverse.net/shop/category/shower-window-curtains-39",
-        "https://www.linenuniverse.net/shop/category/throw-pillows-105",
-        "https://www.linenuniverse.net/shop/category/towels-35",
-        "https://www.linenuniverse.net/shop/category/travel-accessories-bags-56",
-        "https://www.linenuniverse.net/shop/category/tub-mats-103"
-      ],
-      "recommended_fix": "Add unique, useful descriptions to important product/category pages. Use Odoo product/category SEO fields and template defaults where appropriate.",
-      "implementation_type": "Odoo SEO fields and product/category content",
-      "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "duplicate-page-titles",
@@ -193,7 +150,7 @@
       ],
       "implementation_type": "Odoo product SEO fields/content",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "duplicate-meta-descriptions",
@@ -221,7 +178,7 @@
       ],
       "implementation_type": "Odoo product SEO fields/content",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "product-variant-group-identifiers",
@@ -2293,7 +2250,7 @@
       ],
       "implementation_type": "Odoo product structured-data template",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "product-offer-availability",
@@ -2319,7 +2276,7 @@
       ],
       "implementation_type": "Odoo product offer structured-data template",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "product-detail-description-empty",
@@ -2345,7 +2302,7 @@
       "recommended_fix": "Add useful product descriptions manually in Odoo using verified material, dimensions, included pieces and care information. Do not invent specifications.",
       "implementation_type": "Odoo product ecommerce descriptions; manual content update",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "terms-other-business-name",
@@ -2361,7 +2318,7 @@
       "recommended_fix": "Confirm the actual legal business identity and have the owner review the policy text for this store. Update only approved content; replacing a name alone does not validate the policy.",
       "finding_status": "Needs review",
       "implementation_type": "Odoo page content; business-owner review",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     },
     {
       "id": "terms-default-template-text",
@@ -2386,7 +2343,7 @@
       ],
       "implementation_type": "Odoo sales-terms page; manual content update",
       "finding_status": "Confirmed",
-      "last_verified_at": "2026-11-27T14:40:39.454911+00:00"
+      "last_verified_at": "2026-11-27T15:36:56.088775+00:00"
     }
   ],
   "unscored_assessments": [
@@ -2453,15 +2410,15 @@
         "id": "on_page",
         "label": "On-page metadata & headings",
         "weight": 15,
-        "score": 98,
-        "rate": 0.9835616438356164,
+        "score": 100,
+        "rate": 0.9963470319634704,
         "rules": [
           {
             "id": "missing-meta-descriptions",
             "label": "Non-empty meta description",
-            "passed": 410,
+            "passed": 438,
             "checked": 438,
-            "pass_rate": 0.9360730593607306
+            "pass_rate": 1.0
           },
           {
             "id": "missing-h1",
@@ -2581,20 +2538,20 @@
     ]
   },
   "comparison": {
-    "previous_completed_at": "2026-11-24T18:34:52.054307+00:00",
+    "previous_completed_at": "2026-11-27T14:40:39.454911+00:00",
     "metrics": [
       {
         "metric": "sitemap_urls",
-        "previous": 408,
+        "previous": 439,
         "current": 439,
-        "change": 31,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "html_pages",
-        "previous": 407,
+        "previous": 438,
         "current": 438,
-        "change": 31,
+        "change": 0,
         "comparable": true
       },
       {
@@ -2613,51 +2570,51 @@
       },
       {
         "metric": "missing_meta_descriptions",
-        "previous": 4,
-        "current": 28,
-        "change": 24,
+        "previous": 28,
+        "current": 0,
+        "change": -28,
         "comparable": true
       },
       {
         "metric": "duplicate_title_groups",
-        "previous": 0,
+        "previous": 2,
         "current": 2,
-        "change": 2,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "duplicate_title_urls",
-        "previous": 0,
+        "previous": 5,
         "current": 5,
-        "change": 5,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "duplicate_description_groups",
-        "previous": 0,
+        "previous": 1,
         "current": 1,
-        "change": 1,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "duplicate_description_urls",
-        "previous": 0,
+        "previous": 3,
         "current": 3,
-        "change": 3,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "broken_category_destinations",
-        "previous": 5,
+        "previous": 0,
         "current": 0,
-        "change": -5,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "category_redirects",
-        "previous": 1,
+        "previous": 2,
         "current": 2,
-        "change": 1,
+        "change": 0,
         "comparable": true
       },
       {
@@ -2669,16 +2626,16 @@
       },
       {
         "metric": "missing_h1_pages",
-        "previous": 1,
+        "previous": 0,
         "current": 0,
-        "change": -1,
+        "change": 0,
         "comparable": true
       },
       {
         "metric": "images_checked",
-        "previous": 2249,
+        "previous": 2350,
         "current": 2350,
-        "change": 101,
+        "change": 0,
         "comparable": true
       },
       {
@@ -2704,75 +2661,94 @@
       },
       {
         "metric": "sitemap_entries_missing_lastmod",
-        "previous": 403,
+        "previous": 434,
         "current": 434,
-        "change": 31,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "product_pages_checked",
+        "previous": 351,
+        "current": 351,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "product_description_gaps",
+        "previous": 11,
+        "current": 11,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "variant_group_identifier_gaps",
+        "previous": 171,
+        "current": 171,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "offer_availability_gaps",
+        "previous": 1,
+        "current": 1,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "policy_business_identity_review",
+        "previous": 1,
+        "current": 1,
+        "change": 0,
+        "comparable": true
+      },
+      {
+        "metric": "default_terms_pages",
+        "previous": 1,
+        "current": 1,
+        "change": 0,
         "comparable": true
       }
     ],
     "issues": [
       {
-        "id": "broken-category-navigation",
-        "persisting": [],
-        "newly_detected": [],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/shop/category/dining-cookware-89",
-          "https://www.linenuniverse.net/shop/category/dining-dinnerware-88",
-          "https://www.linenuniverse.net/shop/category/kitchen-kitchenware-84",
-          "https://www.linenuniverse.net/shop/category/rugs-bamboo-collection-91",
-          "https://www.linenuniverse.net/shop/category/rugs-bristol-rugs-92"
-        ],
-        "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
-      },
-      {
         "id": "duplicate-meta-descriptions",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/lu30-1-66-standing-floor-mirror-lu30-1-20412",
           "https://www.linenuniverse.net/shop/lu30-7-66-standing-floor-mirror-lu30-7-20413",
           "https://www.linenuniverse.net/shop/lu30-8-66-white-and-gold-standing-floor-mirror-lu30-8-20414"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "duplicate-page-titles",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/category/bath-rugs-mats-100",
           "https://www.linenuniverse.net/shop/category/mats-bath-rugs-mats-112",
           "https://www.linenuniverse.net/shop/lu30-1-66-standing-floor-mirror-lu30-1-20412",
           "https://www.linenuniverse.net/shop/lu30-7-66-standing-floor-mirror-lu30-7-20413",
           "https://www.linenuniverse.net/shop/lu30-8-66-white-and-gold-standing-floor-mirror-lu30-8-20414"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "linked-category-redirects",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/category/bath-bath-rugs-mats-100",
           "https://www.linenuniverse.net/shop/category/bath-rug-mats-33"
         ],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/shop/category/sheet-sets-65"
-        ],
-        "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
-      },
-      {
-        "id": "missing-h1",
-        "persisting": [],
         "newly_detected": [],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/appointment"
-        ],
+        "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "missing-meta-descriptions",
         "persisting": [],
-        "newly_detected": [
+        "newly_detected": [],
+        "no_longer_detected": [
           "https://www.linenuniverse.net/shop/category/accent-rug-51",
           "https://www.linenuniverse.net/shop/category/automotive-115",
           "https://www.linenuniverse.net/shop/category/bag-54",
@@ -2802,18 +2778,11 @@
           "https://www.linenuniverse.net/shop/category/travel-accessories-bags-56",
           "https://www.linenuniverse.net/shop/category/tub-mats-103"
         ],
-        "no_longer_detected": [
-          "https://www.linenuniverse.net/shop/alv-fxp-03in-ho-aloe-vera-faux-plant-20152",
-          "https://www.linenuniverse.net/shop/artificial-plants-20135",
-          "https://www.linenuniverse.net/shop/category/home-decor-artificial-flowers-trees-73",
-          "https://www.linenuniverse.net/shop/ech-fxp-03in-ho-echeveria-faux-plant-assortted-succulent-collection-20164"
-        ],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "product-detail-description-empty",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/3-piece-majestic-printed-quilt-set-20184",
           "https://www.linenuniverse.net/shop/adore-super-clear-heavy-table-cover-19980",
           "https://www.linenuniverse.net/shop/alv-fxp-03in-ho-aloe-vera-faux-plant-20152",
@@ -2826,22 +2795,22 @@
           "https://www.linenuniverse.net/shop/or-mp-18x24-mohawk-printed-nonserge-outdoor-mat-18-x-24-assorted-19611",
           "https://www.linenuniverse.net/shop/squishy-20063"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "product-offer-availability",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/natlex-reed-diffuser-100ml-20404"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "product-variant-group-identifiers",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/shop/15-piece-printed-bath-mat-set-20123",
           "https://www.linenuniverse.net/shop/18-piece-embroidered-bath-set-18-x-30-18995",
           "https://www.linenuniverse.net/shop/2-piece-crystal-beaded-candle-holder-set-19-h-and-17-h-19008",
@@ -3014,24 +2983,25 @@
           "https://www.linenuniverse.net/shop/wellbeing-flannel-throw-19864",
           "https://www.linenuniverse.net/shop/wellington-9-piece-printed-reversible-comforter-19865"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "terms-default-template-text",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/terms"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       },
       {
         "id": "terms-other-business-name",
-        "persisting": [],
-        "newly_detected": [
+        "persisting": [
           "https://www.linenuniverse.net/terms-of-service"
         ],
+        "newly_detected": [],
         "no_longer_detected": [],
         "note": "No longer detected is not proof of a fixed destination: a stale link may have been removed or replaced. Compare source evidence. Coverage and rule changes also affect comparisons."
       }

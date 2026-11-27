@@ -1,5 +1,37 @@
 [
   {
+    "run_id": "20261127T153225Z-ffbda8c8",
+    "completed_at": "2026-11-27T15:36:56.088775+00:00",
+    "summary_url": "/audit-data/runs/20261127T153225Z-ffbda8c8/dashboard-summary.json",
+    "inventory_url": "/audit-data/runs/20261127T153225Z-ffbda8c8/url-inventory.json",
+    "metrics": {
+      "sitemap_urls": 439,
+      "html_pages": 438,
+      "sitemap_http_errors": 0,
+      "cross_host_canonicals": 0,
+      "missing_meta_descriptions": 0,
+      "duplicate_title_groups": 2,
+      "duplicate_title_urls": 5,
+      "duplicate_description_groups": 1,
+      "duplicate_description_urls": 3,
+      "broken_category_destinations": 0,
+      "category_redirects": 2,
+      "sitemap_redirects": 0,
+      "missing_h1_pages": 0,
+      "images_checked": 2350,
+      "images_missing_alt": 0,
+      "images_empty_alt_review": 0,
+      "images_explicitly_decorative": 9,
+      "sitemap_entries_missing_lastmod": 434,
+      "product_pages_checked": 351,
+      "product_description_gaps": 11,
+      "variant_group_identifier_gaps": 171,
+      "offer_availability_gaps": 1,
+      "policy_business_identity_review": 1,
+      "default_terms_pages": 1
+    }
+  },
+  {
     "run_id": "20261127T143617Z-483062a8",
     "completed_at": "2026-11-27T14:40:39.454911+00:00",
     "summary_url": "/audit-data/runs/20261127T143617Z-483062a8/dashboard-summary.json",
